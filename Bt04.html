@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title></title>
+    </head>
+    <body>
+        <script>
+            let booksId = [];
+let booksName = [];
+let bookStatus = [];
+
+let soSach = Number(prompt("Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?"));
+
+for (let i = 1; i <= soSach; i++) {
+    let maSach = "";
+    while (maSach === "") {
+        maSach = prompt(`Nhập mã sách thứ ${i}:`);
+    }
+
+    let tenSach = "";
+    while (tenSach === "") {
+        tenSach = prompt(`Nhập tên sách thứ ${i}:`);
+    }
+
+    let luaChon = 0;
+    while (luaChon < 1 || luaChon > 3) {
+        luaChon = Number(
+            prompt(
+                `Nhập tình trạng ban đầu của sách thứ ${i}:
+1. Hỏng nhẹ
+2. Hỏng nặng
+3. Cần sửa gấp`
+            )
+        );
+    }
+
+    let tinhTrang = "";
+    if (luaChon === 1) tinhTrang = "Hỏng nhẹ";
+    if (luaChon === 2) tinhTrang = "Hỏng nặng";
+    if (luaChon === 3) tinhTrang = "Cần sửa gấp";
+
+    booksId.push(maSach);
+    booksName.push(tenSach);
+    bookStatus.push(tinhTrang);
+}
+
+console.log("Danh sách ban đầu:");
+for (let i = 0; i < booksId.length; i++) {
+    console.log(`${i + 1}- ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+}
+
+let tiepTuc = true;
+
+while (tiepTuc) {
+    let hanhDong = Number(
+        prompt(
+            `Chọn thao tác:
+1. Sửa tình trạng sách
+2. Loại bỏ sách
+0. Kết thúc và in báo cáo`
+        )
+    );
+
+    if (hanhDong === 1) {
+        let maCanSua = prompt("Nhập mã sách cần sửa:");
+        let viTri = -1;
+
+        for (let i = 0; i < booksId.length; i++) {
+            if (booksId[i] === maCanSua) {
+                viTri = i;
+                break;
+            }
+        }
+
+        if (viTri !== -1) {
+            let chonMoi = 0;
+            while (chonMoi < 1 || chonMoi > 5) {
+                chonMoi = Number(
+                    prompt(
+                        `Chọn tình trạng mới:
+1. Hỏng nhẹ
+2. Hỏng nặng
+3. Cần sửa gấp
+4. Đã sửa xong
+5. Loại bỏ`
+                    )
+                );
+            }
+
+            if (chonMoi === 1) bookStatus[viTri] = "Hỏng nhẹ";
+            if (chonMoi === 2) bookStatus[viTri] = "Hỏng nặng";
+            if (chonMoi === 3) bookStatus[viTri] = "Cần sửa gấp";
+            if (chonMoi === 4) bookStatus[viTri] = "Đã sửa xong";
+            if (chonMoi === 5) bookStatus[viTri] = "Loại bỏ";
+        }
+
+        console.log("Danh sách hiện tại:");
+        for (let i = 0; i < booksId.length; i++) {
+            console.log(`${i + 1}- ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+        }
+    }
+
+    if (hanhDong === 2) {
+        let maCanXoa = prompt("Nhập mã sách cần xóa:");
+        let viTri = -1;
+
+        for (let i = 0; i < booksId.length; i++) {
+            if (booksId[i] === maCanXoa) {
+                viTri = i;
+                break;
+            }
+        }
+
+        if (viTri !== -1) {
+            booksId.splice(viTri, 1);
+            booksName.splice(viTri, 1);
+            bookStatus.splice(viTri, 1);
+        }
+
+        console.log("Danh sách hiện tại:");
+        for (let i = 0; i < booksId.length; i++) {
+            console.log(`${i + 1}- ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+        }
+    }
+
+    if (hanhDong === 0) {
+        tiepTuc = false;
+    }
+}
+
+let demDaSuaXong = 0;
+let demLoaiBo = 0;
+
+for (let i = 0; i < bookStatus.length; i++) {
+    if (bookStatus[i] === "Đã sửa xong") demDaSuaXong++;
+    if (bookStatus[i] === "Loại bỏ") demLoaiBo++;
+}
+
+console.log(`Tổng số sách còn lại: ${booksId.length}`);
+console.log(`Số sách đã sửa xong: ${demDaSuaXong}`);
+console.log(`Số sách loại bỏ: ${demLoaiBo}`);
+
+if (booksId.length > 0) {
+    console.log("Danh sách sách còn lại:");
+    for (let i = 0; i < booksId.length; i++) {
+        console.log(`${i + 1}- ${booksId[i]} - ${booksName[i]} - ${bookStatus[i]}`);
+    }
+}
+
+        </script>
+    </body>
+</html>
